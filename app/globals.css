@@ -166,3 +166,64 @@ html {
     scroll-behavior: auto !important;
   }
 }
+
+@layer utilities {
+  .flashcards-perspective {
+    perspective: 1000px;
+  }
+
+  .flashcards-preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .flashcards-backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .flashcards-rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  .flashcards-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(6, 182, 212, 0.9) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(6, 182, 212, 0.9) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  @keyframes flashcards-float {
+    0%,
+    100% {
+      transform: translateY(0px) translateX(0px);
+      opacity: 0.2;
+    }
+    50% {
+      transform: translateY(-30px) translateX(10px);
+      opacity: 0.3;
+    }
+  }
+
+  .flashcards-animate-float {
+    animation: flashcards-float 8s ease-in-out infinite;
+  }
+
+  @keyframes flashcards-pulse-soft {
+    0%,
+    100% {
+      opacity: 0.7;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  .flashcards-pulse {
+    animation: flashcards-pulse-soft 1.4s ease-in-out infinite;
+  }
+}
+
+.flashcards-select option {
+  background: rgb(15, 23, 42);
+  color: rgb(226, 232, 240);
+}
